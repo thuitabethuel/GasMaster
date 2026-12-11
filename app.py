@@ -229,7 +229,7 @@ def logout():
 def dashboard():
     bid = current_user.business_id
     today = date.today()
-    sales_today = Sale.query.filter(Sale.business_id == bid, func.date(Sale.created_at) == today.isoformat()).all()
+    sales_today = Sale.query.filter(Sale.business_id == bid, func.date(Sale.created_at) == today).all()
     cylinders = Cylinder.query.filter_by(business_id=bid, active=True).order_by(Cylinder.size_kg).all()
     recent = Sale.query.filter_by(business_id=bid).order_by(Sale.created_at.desc()).limit(8).all()
     return render_template("dashboard.html", cylinders=cylinders, sales_today=sales_today,
